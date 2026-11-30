@@ -1,0 +1,403 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data to Paragraph Converter</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    padding: 30px 15px;
+    color: #e2e8f0;
+    background:
+        radial-gradient(circle at 15% 20%, rgba(37,99,235,0.25), transparent 35%),
+        radial-gradient(circle at 85% 80%, rgba(147,51,234,0.22), transparent 35%),
+        linear-gradient(135deg, #080d1b, #111827, #090e1c);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.container {
+    width: 100%;
+    max-width: 800px;
+    padding: 32px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.055);
+    border: 1px solid rgba(255,255,255,0.13);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow:
+        0 20px 60px rgba(0,0,0,0.45),
+        inset 0 1px 1px rgba(255,255,255,0.08);
+}
+
+h2 {
+    text-align: center;
+    color: #ffffff;
+    margin-bottom: 10px;
+    font-size: 28px;
+    letter-spacing: 0.3px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #94a3b8;
+    margin-bottom: 30px;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 11px;
+    color: #cbd5e1;
+    font-size: 14px;
+}
+
+textarea {
+    width: 100%;
+    min-height: 190px;
+    padding: 16px;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 12px;
+    font-size: 15px;
+    line-height: 1.7;
+    resize: vertical;
+    outline: none;
+    transition: all 0.3s ease;
+    font-family: Arial, sans-serif;
+    color: #e2e8f0;
+    background: rgba(2,6,23,0.55);
+}
+
+textarea:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59,130,246,0.15);
+    background: rgba(2,6,23,0.75);
+}
+
+textarea::placeholder {
+    color: #64748b;
+}
+
+.options {
+    margin: 22px 0;
+}
+
+select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid rgba(255,255,255,0.13);
+    border-radius: 10px;
+    font-size: 14px;
+    background: rgba(2,6,23,0.65);
+    color: #e2e8f0;
+    outline: none;
+    cursor: pointer;
+}
+
+select:focus {
+    border-color: #3b82f6;
+}
+
+select option {
+    background: #111827;
+    color: white;
+}
+
+.stats {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 13px 2px;
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+button {
+    border: 1px solid rgba(255,255,255,0.12);
+    padding: 13px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.25s ease;
+}
+
+button:hover {
+    transform: translateY(-2px);
+}
+
+.primary {
+    background: linear-gradient(135deg, #2563eb, #4f46e5);
+    color: white;
+    box-shadow: 0 5px 20px rgba(37,99,235,0.25);
+}
+
+.primary:hover {
+    box-shadow: 0 7px 25px rgba(59,130,246,0.4);
+}
+
+.success {
+    background: linear-gradient(135deg, #059669, #10b981);
+    color: white;
+    box-shadow: 0 5px 20px rgba(16,185,129,0.15);
+}
+
+.success:hover {
+    box-shadow: 0 7px 25px rgba(16,185,129,0.3);
+}
+
+.danger {
+    background: rgba(239,68,68,0.12);
+    color: #fca5a5;
+    border-color: rgba(239,68,68,0.25);
+}
+
+.danger:hover {
+    background: rgba(239,68,68,0.22);
+}
+
+.output {
+    margin-top: 32px;
+    padding-top: 25px;
+    border-top: 1px solid rgba(255,255,255,0.10);
+}
+
+#result {
+    background: rgba(2,6,23,0.4);
+    min-height: 150px;
+}
+
+.status {
+    margin-top: 13px;
+    font-size: 13px;
+    min-height: 18px;
+    color: #34d399;
+}
+
+@media(max-width: 600px) {
+    body {
+        padding: 15px 10px;
+    }
+
+    .container {
+        padding: 22px 17px;
+        border-radius: 16px;
+    }
+
+    h2 {
+        font-size: 23px;
+    }
+
+    .buttons button {
+        flex: 1 1 100%;
+    }
+
+    textarea {
+        min-height: 170px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Data to Paragraph Converter</h2>
+
+    <p class="subtitle">
+        Convert multiple lines of data into a clean paragraph instantly.
+    </p>
+
+    <label for="inputData">
+        Enter Your Data (One Item Per Line)
+    </label>
+
+    <textarea
+        id="inputData"
+        placeholder="Enter your data here...&#10;&#10;Example:&#10;Apple&#10;Banana&#10;Orange"
+    ></textarea>
+
+    <div class="stats">
+        <span id="itemCount">Items: 0</span>
+        <span id="inputWords">Words: 0</span>
+    </div>
+
+    <div class="options">
+        <label for="separator">Choose Separator</label>
+
+        <select id="separator">
+            <option value=", ">Comma (,)</option>
+            <option value=". ">Full Stop (.)</option>
+            <option value="; ">Semicolon (;)</option>
+            <option value=" ">Space</option>
+        </select>
+    </div>
+
+    <div class="buttons">
+
+        <button class="primary" onclick="convertData()">
+            Convert to Paragraph
+        </button>
+
+        <button class="danger" onclick="clearData()">
+            Clear All
+        </button>
+
+    </div>
+
+    <div class="output">
+
+        <label for="result">Converted Paragraph</label>
+
+        <textarea
+            id="result"
+            readonly
+            placeholder="Your converted paragraph will appear here..."
+        ></textarea>
+
+        <div class="stats">
+            <span id="outputWords">Words: 0</span>
+            <span id="outputChars">Characters: 0</span>
+        </div>
+
+        <div class="buttons">
+
+            <button class="success" onclick="copyResult()">
+                Copy Paragraph
+            </button>
+
+        </div>
+
+        <div class="status" id="status"></div>
+
+    </div>
+
+</div>
+
+<script>
+const inputData = document.getElementById("inputData");
+const result = document.getElementById("result");
+const separator = document.getElementById("separator");
+const status = document.getElementById("status");
+
+function getItems() {
+    return inputData.value
+        .split(/\r?\n/)
+        .map(item => item.trim())
+        .filter(item => item.length > 0);
+}
+
+function countWords(text) {
+    return text.trim()
+        ? text.trim().split(/\s+/).length
+        : 0;
+}
+
+function updateStats() {
+    const items = getItems();
+
+    document.getElementById("itemCount").textContent =
+        "Items: " + items.length;
+
+    document.getElementById("inputWords").textContent =
+        "Words: " + countWords(inputData.value);
+
+    document.getElementById("outputWords").textContent =
+        "Words: " + countWords(result.value);
+
+    document.getElementById("outputChars").textContent =
+        "Characters: " + result.value.length;
+}
+
+function convertData() {
+    const items = getItems();
+
+    if (items.length === 0) {
+        result.value = "";
+        status.textContent = "Please enter some data first!";
+        status.style.color = "#f87171";
+        updateStats();
+        return;
+    }
+
+    result.value = items.join(separator.value);
+
+    status.textContent = "Paragraph generated successfully!";
+    status.style.color = "#34d399";
+
+    updateStats();
+}
+
+async function copyResult() {
+    if (!result.value.trim()) {
+        status.textContent = "Please convert some data first!";
+        status.style.color = "#f87171";
+        return;
+    }
+
+    try {
+        if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(result.value);
+        } else {
+            result.select();
+
+            if (!document.execCommand("copy")) {
+                throw new Error("Copy failed");
+            }
+
+            result.setSelectionRange(0, 0);
+        }
+
+        status.textContent = "Paragraph copied successfully!";
+        status.style.color = "#34d399";
+
+    } catch (error) {
+        status.textContent =
+            "Unable to copy. Please select and copy manually.";
+        status.style.color = "#f87171";
+    }
+}
+
+function clearData() {
+    inputData.value = "";
+    result.value = "";
+    status.textContent = "";
+
+    updateStats();
+    inputData.focus();
+}
+
+inputData.addEventListener("input", updateStats);
+
+separator.addEventListener("change", () => {
+    if (getItems().length > 0) {
+        convertData();
+    }
+});
+
+updateStats();
+</script>
+
+</body>
+</html>
